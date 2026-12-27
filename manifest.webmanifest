@@ -1,0 +1,18 @@
+{
+  "name": "SMART DEALS CAMEROON",
+  "short_name": "SMART DEALS",
+  "description": "Shop smart, save more in Cameroon.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#071b36",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
