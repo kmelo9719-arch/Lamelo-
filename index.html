@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b36"><meta name="description" content="SMART DEALS CAMEROON — shop smart, save more.">
+<title>SMART DEALS CAMEROON</title>
+<style>
+:root{--navy:#071b36;--green:#16a36a;--ink:#14243a;--muted:#66758a;--paper:#f4f7fa;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:20px;font-weight:900;letter-spacing:.4px}.brand span{color:#38d995}
+header a{color:white;text-decoration:none;font-weight:700}.cart{background:var(--green);padding:11px 16px;border-radius:9px}
+.hero{background:linear-gradient(115deg,#071b36,#123c5b);color:white;padding:58px max(5vw,18px);display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:0 0 14px}.hero p{color:#d6e4f1;font-size:17px;max-width:580px;line-height:1.6}.hero strong{color:#4de0a0}
+.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 20px #0005)}
+.wrap{max-width:1150px;margin:auto;padding:28px 18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h2{margin:0 0 16px;font-size:25px}.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input,select{padding:12px 14px;border:1px solid #d5deea;border-radius:9px;background:white;font-size:15px}
+#search{flex:1;min-width:190px}.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.categories button,.add{border:0;border-radius:9px;padding:10px 14px;background:#e3ebf3;color:var(--navy);font-weight:700;cursor:pointer}
+.categories button.active,.add{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:white;border:1px solid #e7edf3;border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #10243a0a}
+.pic{height:145px;background:#eaf1f5;display:grid;place-items:center;font-size:62px}
+.info{padding:14px}.info small{color:var(--muted)}.info h3{margin:7px 0;font-size:17px}.price{font-weight:900;color:var(--green);margin:10px 0}.add{width:100%}
+.note{background:white;border:1px solid #e2e9f0;border-radius:13px;padding:18px;margin-top:25px;line-height:1.55}
+footer{background:var(--navy);color:#d5e1ed;padding:28px max(5vw,18px);margin-top:35px}footer b{color:white}
+#cartPanel{position:fixed;inset:0;background:#06162999;display:none;justify-content:flex-end;z-index:5}
+.drawer{background:white;width:min(420px,100%);height:100%;padding:22px;overflow:auto}.drawer-top{display:flex;justify-content:space-between;align-items:center}.drawer button{cursor:pointer}
+.cartline{display:flex;justify-content:space-between;border-bottom:1px solid #e5ebf0;padding:12px 0;gap:12px}
+.checkout{background:var(--green);color:white;border:0;padding:14px;border-radius:9px;width:100%;font-weight:800;margin-top:18px}
+.empty{color:var(--muted);padding:25px 0}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr;gap:10px}.pic{height:110px;font-size:46px}.info{padding:10px}.info h3{font-size:14px}.add{font-size:12px;padding:9px 5px}}
+</style>
+</head>
+<body>
+<header><div class="brand">SMART DEALS <span>CAMEROON</span></div><a class="cart" href="#" onclick="openCart();return false">My basket (<span id="count">0</span>)</a></header>
+<section class="hero"><div><h1>Shop smart.<br><strong>Save more.</strong></h1><p>Discover everyday deals across electronics, fashion, home, beauty and more. Order easily from anywhere in Cameroon.</p><a class="cart" href="#shop">Explore products</a></div><div class="hero-art">🛍️</div></section>
+<main class="wrap" id="shop"><div class="section-head"><h2>Explore products</h2><span style="color:#66758a">Prices shown in FCFA</span></div>
+<div class="tools"><input id="search" placeholder="Search products..." oninput="render()"><select id="sort" onchange="render()"><option value="default">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="categories" id="cats"></div><div class="grid" id="products"></div>
+<div class="note"><b>How ordering works</b><br>Choose products and add them to your basket. Send your order through WhatsApp to confirm availability, delivery in Yaoundé and payment instructions. MTN Mobile Money payment is arranged directly with the seller. Never send money before confirming your order.</div>
+</main>
+<footer><b>SMART DEALS CAMEROON</b><br>Online shopping made simple.<br><br>Customer orders: WhatsApp +237 653 570 132<br><small>Product listings and prices are demonstration examples. Confirm stock and final prices before payment.</small></footer>
+<div id="cartPanel" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawer-top"><h2>Your basket</h2><button onclick="closeCart()" aria-label="Close">✕</button></div><div id="lines"></div><div id="total" style="font-weight:900;margin-top:16px"></div><button class="checkout" onclick="checkout()">Send order on WhatsApp</button></div></div>
+<script>
+const items=[
+{name:"Wireless headphones",cat:"Electronics",price:12000,emoji:"🎧"},
+{name:"Smart watch",cat:"Electronics",price:18000,emoji:"⌚"},
+{name:"Bluetooth speaker",cat:"Electronics",price:15000,emoji:"🔊"},
+{name:"Men's sneakers",cat:"Fashion",price:22000,emoji:"👟"},
+{name:"Ladies handbag",cat:"Fashion",price:16000,emoji:"👜"},
+{name:"Classic T-shirt",cat:"Fashion",price:7000,emoji:"👕"},
+{name:"Kitchen blender",cat:"Home",price:25000,emoji:"🥤"},
+{name:"LED desk lamp",cat:"Home",price:9500,emoji:"💡"},
+{name:"Skincare set",cat:"Beauty",price:14000,emoji:"🧴"},
+{name:"Perfume",cat:"Beauty",price:11000,emoji:"🌸"},
+{name:"School backpack",cat:"Accessories",price:9000,emoji:"🎒"},
+{name:"Sports ball",cat:"Sports",price:8000,emoji:"⚽"}
+];
+let category="All",basket={};
+const money=n=>n.toLocaleString("en-US")+" FCFA";
+function categories(){let names=["All",...new Set(items.map(x=>x.cat))];document.getElementById("cats").innerHTML=names.map(n=>'<button class="'+(category===n?'active':'')+'" onclick="category='+JSON.stringify(n)+';categories();render()">'+n+'</button>').join("")}
+function render(){let q=document.getElementById("search").value.toLowerCase(),sort=document.getElementById("sort").value;let list=items.filter(x=>(category==="All"||x.cat===category)&&(x.name.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("products").innerHTML=list.map(x=>'<article class="product"><div class="pic">'+x.emoji+'</div><div class="info"><small>'+x.cat+'</small><h3>'+x.name+'</h3><div class="price">'+money(x.price)+'</div><button class="add" onclick="add('+JSON.stringify(x.name)+')">Add to basket</button></div></article>').join("")||'<p>No matching products found.</p>'}
+function add(name){basket[name]=(basket[name]||0)+1;updateCount()}
+function updateCount(){document.getElementById("count").textContent=Object.values(basket).reduce((a,b)=>a+b,0)}
+function openCart(){document.getElementById("cartPanel").style.display="flex";drawCart()}
+function closeCart(){document.getElementById("cartPanel").style.display="none"}
+function drawCart(){let names=Object.keys(basket),total=0;document.getElementById("lines").innerHTML=names.length?names.map(n=>{let x=items.find(i=>i.name===n),sub=x.price*basket[n];total+=sub;return '<div class="cartline"><div>'+n+'<br><small>'+money(x.price)+' × '+basket[n]+'</small></div><div><b>'+money(sub)+'</b><br><button onclick="basket['+JSON.stringify(n)+']--;if(!basket['+JSON.stringify(n)+'])delete basket['+JSON.stringify(n)+'];updateCount();drawCart()">−</button> <button onclick="add('+JSON.stringify(n)+');drawCart()">+</button></div></div>'}).join(""):'<div class="empty">Your basket is empty.</div>';document.getElementById("total").textContent="Estimated total: "+money(total)}
+function checkout(){let names=Object.keys(basket);if(!names.length){alert("Your basket is empty.");return}let total=0,lines=names.map(n=>{let x=items.find(i=>i.name===n);total+=x.price*basket[n];return "- "+n+" x"+basket[n]+" = "+money(x.price*basket[n])});let msg="Hello SMART DEALS CAMEROON, I would like to order:\n"+lines.join("\n")+"\nEstimated total: "+money(total)+"\nPlease confirm availability, delivery fee and MTN Mobile Money payment details.";window.open("https://wa.me/237653570132?text="+encodeURIComponent(msg),"_blank")}
+categories();render();
+</script>
+</body></html>
