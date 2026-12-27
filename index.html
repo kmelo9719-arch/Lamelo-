@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071b36"><meta name="description" content="SMART DEALS CAMEROON — shop smart, save more.">
+<meta name="theme-color" content="#071b36">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="description" content="SMART DEALS CAMEROON — shop smart, save more.">
 <title>SMART DEALS CAMEROON</title>
 <style>
 :root{--navy:#071b36;--green:#16a36a;--ink:#14243a;--muted:#66758a;--paper:#f4f7fa;--white:#fff}
@@ -73,5 +75,6 @@ function checkout(){let names=Object.keys(basket);if(!names.length){alert("Your 
 
 async function shareShop(){const url=location.href;const data={title:"SMART DEALS CAMEROON",text:"Shop smart. Save more! Discover our online catalogue.",url};if(navigator.share){try{await navigator.share(data)}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(url);alert("Website link copied. Paste it into WhatsApp, Facebook or TikTok.")}else{prompt("Copy website link:",url)}}
 categories();render();
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }
 </script>
 </body></html>
